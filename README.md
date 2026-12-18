@@ -99,7 +99,9 @@ https://nuget.pkg.github.com/Anna-Pishchalova/index.json
 
 ### Вариант 1. Командная строка (dotnet CLI)
 
-1. Добавьте источник GitHub Packages. В качестве пароля используется Personal Access Token (классический — с областью `read:packages`, либо fine-grained — с правом `Contents: Read`). Для публичного пакета достаточно любого действующего токена:
+> GitHub Packages (NuGet) требует аутентификацию при установке пакета, даже если пакет публичный: без токена источник отвечает `401 Unauthorized`. В качестве пароля используется Personal Access Token — классический с областью `read:packages` либо fine-grained с правом `Packages: Read`.
+
+1. Добавьте источник GitHub Packages:
 
 ```bash
 dotnet nuget add source "https://nuget.pkg.github.com/Anna-Pishchalova/index.json" \
@@ -137,7 +139,7 @@ dotnet add package Todo.Core --version 0.1.0 --source github-todosolution
 ### Вариант 2. Visual Studio
 
 1. `Tools → Options → NuGet Package Manager → Package Sources` → добавьте источник `https://nuget.pkg.github.com/Anna-Pishchalova/index.json`.
-2. При установке пакета укажите `username = ваш логин GitHub` и `password = PAT`.
+2. При установке пакета укажите `username = ваш логин GitHub` (например, `Anna-Pishchalova`) и `password = PAT` с правом чтения пакетов (`read:packages`).
 3. В `NuGet Package Manager → Browse` выберите источник GitHub Packages, найдите `Todo.Core` и установите версию `0.1.0`.
 
 После подключения используйте `using Todo.Core;` — пакет содержит сборку `Todo.Core.dll` и метаданные для IntelliSense.

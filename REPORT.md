@@ -540,12 +540,18 @@ jobs:
 
 ### 7.3.5. Результаты выполнения CI/CD
 
-| Workflow | Запуск | Результат |
-| --- | --- | --- |
-| CI / Build & Test | push в `feature/todo-core`, Pull Request, push в `main` | успешно: restore, build, 15/15 тестов, pack |
-| Publish package to GitHub Packages | после успешного CI в `main` | успешно: пакет `Todo.Core` версии `0.1.0` опубликован |
+| Workflow | Событие | Результат | Ссылка |
+| --- | --- | --- | --- |
+| CI / Build & Test | Pull Request #1 (`feature/todo-core` → `main`) | успешно: restore, build, test 15/15, pack, upload-artifact | https://github.com/Anna-Pishchalova/TodoSolution/actions/runs/50198903948 |
+| CI / Build & Test | push в `main` после слияния Pull Request #1 | успешно: restore, build, test 15/15, pack, upload-artifact | https://github.com/Anna-Pishchalova/TodoSolution/actions/runs/50199053027 |
+| Publish package to GitHub Packages | `workflow_run` после успешного CI | успешно: `Pushing Todo.Core.0.1.0.nupkg` → `Your package was pushed.` | https://github.com/Anna-Pishchalova/TodoSolution/actions/runs/50199022893 |
+| Publish package to GitHub Packages | `workflow_run` после успешного CI в `main` | успешно: версия `0.1.0` уже опубликована, шаг пропущен (`--skip-duplicate`) | https://github.com/Anna-Pishchalova/TodoSolution/actions/runs/50199166914 |
+
+Публикация подтверждена страницей пакета: **Todo.Core 0.1.0 (Latest)** — https://github.com/Anna-Pishchalova/TodoSolution/pkgs/nuget/Todo.Core
 
 Опубликованный пакет в GitHub Packages: https://github.com/Anna-Pishchalova/TodoSolution/packages
+
+Pull Request: https://github.com/Anna-Pishchalova/TodoSolution/pull/1
 
 Инструкция по подключению пакета через NuGet (источник `https://nuget.pkg.github.com/Anna-Pishchalova/index.json`, настройка `NuGet.config`, команда `dotnet add package Todo.Core --version 0.1.0`, шаги для Visual Studio, пример использования библиотеки) приведена в файле [`README.md`](README.md).
 
