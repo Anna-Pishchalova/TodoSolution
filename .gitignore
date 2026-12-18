@@ -1,0 +1,18 @@
+# .NET build results
+bin/
+obj/
+artifacts/
+TestResults/
+*.nupkg
+*.snupkg
+
+# IDE and user files
+.vs/
+.vscode/
+*.user
+*.suo
+*.DotSettings.user
+
+# Local test data
+*.json
+!**/packages.lock.json
